@@ -6,7 +6,7 @@ It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEngl
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.1, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.2, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -31,7 +31,7 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | RGBW LEDs | 8 x SKC6812RGBW | One data pin |
 | Motion sensor | LSM6DS3TR-C | Accelerometer and gyroscope, I2C address 0x6A |
 | Temperature | DS18B20 | One data pin |
-| Infrared | IRM-H638T receiver, IR333C-A LED | The LED bends over the board edge so it can be aimed |
+| Infrared | TSOP38238 receiver, IR333C-A LED | Both face the top edge of the board. The LED bends over the edge so it can be aimed |
 | Sound | MAX98357A amplifier and speaker | Digital audio (I2S), so it can play music |
 | I2C sockets | 2 at 3.3 V, 2 at 5 V | Plus a socket for a small OLED screen |
 | Battery | Optional single lithium cell | Charges from USB |
@@ -97,7 +97,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `*.kicad_sch`, `PicoProtoShield.kicad_pcb` | Schematic sheets and board layout |
 | `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
 | `PicoProtoShield-top.png`, `PicoProtoShield-bottom.png` | Pictures of the board |
-| `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
+| `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result from Rev 1.1, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
 | `fab/` | Files for ordering |
 
 ## Ordering from JLCPCB
@@ -105,13 +105,12 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
 2. Turn on assembly for the top side, then upload `fab/bom.csv` and `fab/placement.csv`.
 3. Check the position and rotation of every part in the preview, especially the chips, diodes and LEDs.
-4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED, battery connector and battery switch. The part number on the Pico 2 line is for its 20-pin sockets: buy two of those per board, and buy the Pico 2 separately.
+4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED and receiver, battery connector and battery switch. The part number on the Pico 2 line is for its 20-pin sockets: buy two of those per board, and buy the Pico 2 separately.
 
 ### Check before ordering
 
-- The speaker pin holes are 1.2 mm, which is a guess. Measure the pins on a real speaker.
-- Check the shaft length of the encoder you buy, and that your OLED module fits its socket.
-- Check which way the battery switch slides for ON.
+- The OLED sockets are in the same place relative to each other as on the old NanoProtoShield, with the same pin order, so the same module fits. Check the labels on any other module: J8 reads GND, VCC, SCL, SDA, and some modules swap VCC and GND.
+- Fit the battery switch with its lever pointing out over the left edge. The ON and OFF labels are worked out from the drawing, so check them with a meter.
 - Headers J9, JP1 and JP2 have no part number. Any 2.54 mm pin header works.
 
 ## License
