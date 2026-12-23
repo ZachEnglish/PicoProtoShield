@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PicoProtoShield")(type "KiCad")(uri "${KIPRJMOD}/PicoProtoShield.pretty")(options "")(descr "Parts KiCad does not have"))
+)

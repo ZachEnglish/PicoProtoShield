@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "PicoProtoShield")(type "KiCad")(uri "${KIPRJMOD}/PicoProtoShield.kicad_sym")(options "")(descr "Parts KiCad does not have"))
+)
