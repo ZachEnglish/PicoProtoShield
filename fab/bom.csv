@@ -35,3 +35,15 @@ MAX98357AETE+T,U7,TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,C910544
 DW01A,U9,SOT-23-6,C351410
 TP4056,U10,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,C16581
 MT3608,U11,SOT-23-6,C84817
+Socket 1x20 for Pico 2,"A1A,A1B",PinSocket_1x20_P2.54mm_Vertical,C2897383
+Pin header 2x20,"J1,J2",PinHeader_2x20_P2.54mm_Vertical,C50980
+Socket 1x04,"J3,J4,J5,J6,J8,J10",PinSocket_1x04_P2.54mm_Vertical,C2718488
+Socket 1x02,J7,PinSocket_1x02_P2.54mm_Vertical,C49661
+Pin header 2x03,J9,PinHeader_2x03_P2.54mm_Vertical,C65114
+S2B-PH-K-S,J11,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,C173752
+Pin header 1x03,JP1,PinHeader_1x03_P2.54mm_Vertical,C2937625
+Pin header 1x02,JP2,PinHeader_1x02_P2.54mm_Vertical,C492401
+FS-2308 speaker,LS1,Speaker_FS-2308_D23mm,C482322
+10k potentiometer,"RV1,RV2,RV3",Potentiometer_Runtron_RM-065_Vertical,C5205021
+EC11E18244A5,SW5,RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,C255515
+TSOP38238,U8,Vishay_MINICAST-3Pin,C141632

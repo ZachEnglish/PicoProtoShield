@@ -14881,7 +14881,7 @@
 				)
 			)
 		)
-		(property "LCSC" "HAND-FIT (no LCSC part chosen)"
+		(property "LCSC" "C2937625"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21350,7 +21350,7 @@
 				)
 			)
 		)
-		(property "LCSC" "HAND-FIT (no LCSC part chosen)"
+		(property "LCSC" "C492401"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -26951,7 +26951,7 @@
 				)
 			)
 		)
-		(property "LCSC" "HAND-FIT (no LCSC part chosen)"
+		(property "LCSC" "C65114"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

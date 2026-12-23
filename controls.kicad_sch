@@ -1852,7 +1852,7 @@
 (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 355.6 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Datasheet" "" (at 355.6 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Description" "Jumper, 3-pole, pins 1+2 closed/bridged" (at 355.6 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "LCSC" "HAND-FIT (no LCSC part chosen)" (at 355.6 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "LCSC" "C2937625" (at 355.6 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
 (pin "1" (uuid "ee92a0b9-b10b-5de6-a1c2-afebfebda63a"))
 (pin "2" (uuid "87b09dae-ff4b-507f-afe6-3487fdfc9bc8"))
 (pin "3" (uuid "3983bd52-ea49-511a-a8a9-346e70fed0b3"))

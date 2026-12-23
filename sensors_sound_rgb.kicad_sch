@@ -2006,7 +2006,7 @@
 (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 121.92 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Datasheet" "" (at 121.92 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Description" "Jumper, 2-pole, closed/bridged" (at 121.92 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "LCSC" "HAND-FIT (no LCSC part chosen)" (at 121.92 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "LCSC" "C492401" (at 121.92 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 (pin "1" (uuid "ef31e24f-1745-5cdc-ac61-4f0766228f64"))
 (pin "2" (uuid "f899096f-be8c-5f5c-a483-c71f288f202f"))
 (instances (project "PicoProtoShield" (path "/f641df5c-1ac7-536b-8110-9e12e67df96b/d648d84f-42a9-572b-8345-7ebb69514e0e" (reference "JP2") (unit 1)))))

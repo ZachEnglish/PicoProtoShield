@@ -103,15 +103,22 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 ## Ordering from JLCPCB
 
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
-2. Turn on assembly for the top side, then upload `fab/bom.csv` and `fab/placement.csv`.
-3. Check the position and rotation of every part in the preview, especially the chips, diodes and LEDs.
-4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED and receiver, battery connector and battery switch. The part number on the Pico 2 line is for its 20-pin sockets: buy two of those per board, and buy the Pico 2 separately.
+2. Turn on assembly for the top side and choose **Standard** assembly. JLCPCB lists the motion sensor (U1) as Standard only. Let JLCPCB add the edge rails and fiducials that Standard assembly needs.
+3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector.
+4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2.
+
+### Parts to fit yourself
+
+Two parts are left out of the assembly files on purpose. They are listed in [`fab/hand-fit.csv`](fab/hand-fit.csv).
+
+- **Infrared LED (D17):** its legs bend over the board edge, so it must not be soldered flat against the board. The short leg goes in the hole marked K.
+- **Battery switch (SW6):** fit it with the lever pointing out over the left edge. The ON and OFF labels are worked out from the drawing, so check them with a meter first.
+
+You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for the encoder's 6 mm flatted shaft and, if you want them, an OLED module and a battery. These plug in.
 
 ### Check before ordering
 
 - The OLED sockets are in the same place relative to each other as on the old NanoProtoShield, with the same pin order, so the same module fits. Check the labels on any other module: J8 reads GND, VCC, SCL, SDA, and some modules swap VCC and GND.
-- Fit the battery switch with its lever pointing out over the left edge. The ON and OFF labels are worked out from the drawing, so check them with a meter.
-- Headers J9, JP1 and JP2 have no part number. Any 2.54 mm pin header works.
 
 ## License
 

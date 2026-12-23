@@ -1701,7 +1701,7 @@
 (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical" (at 335.28 152.4 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Datasheet" "" (at 335.28 152.4 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Description" "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)" (at 335.28 152.4 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "LCSC" "HAND-FIT (no LCSC part chosen)" (at 335.28 152.4 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "LCSC" "C65114" (at 335.28 152.4 0) (hide yes) (effects (font (size 1.27 1.27))))
 (pin "1" (uuid "395da540-05dd-59ea-86d4-ebec21ca870f"))
 (pin "2" (uuid "68af2511-7abd-5074-b177-69c45bbb82d0"))
 (pin "3" (uuid "30e5e11f-1aa0-50b6-874a-439d5b7b8cf7"))
