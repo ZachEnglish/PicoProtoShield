@@ -1,0 +1,120 @@
+# PicoProtoShield
+
+A 100 x 100 mm teaching board for an introductory computer science and electronics class. A Raspberry Pi Pico 2 plugs into the middle, and the board surrounds it with things to read and things to control: buttons, knobs, lights, a display, motion, temperature, infrared and sound.
+
+It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEnglish/NanoProtoShieldHW) and keeps the same footprint. The surface-mount parts were chosen from JLCPCB stock so that they can be assembled at the factory.
+
+![Top of the board](PicoProtoShield-top.png)
+
+> **Status: Rev 1.1, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+
+## How it teaches
+
+Every part reaches the Pico through a jumper on one of two headers, J1 and J2.
+
+- **Cap fitted:** the part is connected to its default pin, so the examples work straight away.
+- **Cap removed:** the part is disconnected, and students can wire that Pico pin to anything they like.
+
+Header rows line up with the Pico's own pins. Rows marked NC are not connected.
+
+## What is on the board
+
+| Feature | Part | Notes |
+| --- | --- | --- |
+| Controller | Raspberry Pi Pico 2 | In sockets, so it can be replaced |
+| Buttons | 4, up, down, left and right | Debounced in hardware, pressed = HIGH |
+| Rotary encoder | EC11E with push switch | Push switch pressed = LOW |
+| Knobs | 3 potentiometers | Knob 3 shares its pin with the light sensor |
+| Light sensor | ALS-PT19 | More light gives a higher reading |
+| Red LEDs | 8, on a shift register | 1 = on |
+| Two-digit display | Common anode, on two shift registers | 0 = segment on |
+| RGBW LEDs | 8 x SKC6812RGBW | One data pin |
+| Motion sensor | LSM6DS3TR-C | Accelerometer and gyroscope, I2C address 0x6A |
+| Temperature | DS18B20 | One data pin |
+| Infrared | IRM-H638T receiver, IR333C-A LED | The LED bends over the board edge so it can be aimed |
+| Sound | MAX98357A amplifier and speaker | Digital audio (I2S), so it can play music |
+| I2C sockets | 2 at 3.3 V, 2 at 5 V | Plus a socket for a small OLED screen |
+| Battery | Optional single lithium cell | Charges from USB |
+
+## Pin map
+
+| Pico pin | Default use | | Pico pin | Default use |
+| --- | --- | --- | --- | --- |
+| GP0 | free | | GP13 | Encoder push |
+| GP1 | free | | GP14 | Infrared receive |
+| GP2 | Encoder A | | GP15 | Infrared send |
+| GP3 | Encoder B | | GP16 | free |
+| GP4 | I2C SDA | | GP17 | Shift register latch |
+| GP5 | I2C SCL | | GP18 | Shift register clock |
+| GP6 | Button up | | GP19 | Shift register data |
+| GP7 | Button down | | GP20 | Temperature |
+| GP8 | Button left | | GP21 | Motion interrupt |
+| GP9 | Button right | | GP22 | RGBW LEDs |
+| GP10 | Sound bit clock | | GP26 | Knob 1 |
+| GP11 | Sound left/right clock | | GP27 | Knob 2 |
+| GP12 | Sound data | | GP28 | Knob 3 or light sensor |
+
+### Other jumpers
+
+| Jumper | What it does |
+| --- | --- |
+| JP1 | Connects GP28 to knob 3 (POT3 side) or the light sensor (LIGHT side) |
+| JP2 | Remove to silence the speaker |
+| J9 | Fit a cap to blank the red LEDs, the left digit or the right digit |
+
+## Software
+
+The Arduino library and examples are in [PicoProtoShieldLibrary](https://github.com/ZachEnglish/PicoProtoShieldLibrary).
+
+## Power
+
+- **USB:** plug into the Pico. This is the normal way to run the board.
+- **External supply (J7):** 5.5 V maximum. Watch the + and - marks.
+- **Battery (J11):** optional, see below.
+
+Keep everything on the 3.3 V supply under 300 mA in total.
+
+### Using a battery
+
+Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
+
+**Check + and - against the marks on the board first.** Battery makers do not agree on which wire goes where. The circuit is designed to block a reversed battery, but that has not been tested on a real board.
+
+- The battery charges at about 0.28 A whenever USB is connected, with the switch on or off. Red means charging and green means full.
+- With USB connected and no battery fitted, the green light stays on and the red one flickers. This is expected.
+- The switch only affects the battery. USB always runs the board, and takes over from the battery when it is connected.
+- A newly connected battery may need USB once before it will run the board.
+- The Pico may restart when USB is unplugged.
+- Code cannot read the battery level.
+- Charging with the RGBW LEDs at full brightness could draw more than 500 mA from USB.
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `PicoProtoShield.kicad_pro` | The KiCad project. Open this one, in KiCad 10 |
+| `PicoProtoShield-schematic.pdf` | The schematic, for reading without KiCad |
+| `*.kicad_sch`, `PicoProtoShield.kicad_pcb` | Schematic sheets and board layout |
+| `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
+| `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result |
+| `fab/` | Files for ordering |
+
+## Ordering from JLCPCB
+
+1. Upload the Gerber zip from `fab/`. The board has 2 layers and measures 100 x 100 mm.
+2. Turn on assembly for the top side, then upload `fab/bom.csv` and `fab/placement.csv`.
+3. Check the position and rotation of every part in the preview, especially the chips, diodes and LEDs.
+4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED, battery connector and battery switch.
+
+### Check before ordering
+
+- The speaker pin holes are 1.2 mm, which is a guess. Measure the pins on a real speaker.
+- Check the shaft length of the encoder you buy, and that your OLED module fits its socket.
+- Check which way the battery switch slides for ON.
+- Headers J9, JP1 and JP2 have no part number. Any 2.54 mm pin header works.
+
+## License
+
+Copyright 2026 Zach English.
+
+The hardware design is licensed under the [CERN Open Hardware Licence Version 2 - Permissive](LICENSE) (CERN-OHL-P-2.0). You may use, change, make and sell it, as long as you keep the notices.

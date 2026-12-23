@@ -1,7 +1,30 @@
-# KiCad local files
+# KiCad: per-user settings, locks, backups and caches
 *.kicad_prl
-*-backups/
 *.lck
+*.bak
+*.bck
+*-bak
+*-backups/
+*-cache.lib
+*-cache.dcm
+*.kicad_sch-*
+*.kicad_pcb-*
+_autosave-*
+*~
 ~*
 fp-info-cache
-_autosave-*
+
+# KiCad reports and netlists, rebuilt when needed
+*-erc.rpt
+*-drc.rpt
+*.rpt
+*.net
+
+# Autorouter working files (the .dsn and .ses are kept)
+*.rules
+freerouting.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
