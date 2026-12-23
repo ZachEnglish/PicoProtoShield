@@ -1,12 +1,12 @@
 # PicoProtoShield
 
-A 100 x 100 mm teaching board for an introductory computer science and electronics class. A Raspberry Pi Pico 2 plugs into the middle, and the board surrounds it with things to read and things to control: buttons, knobs, lights, a display, motion, temperature, infrared and sound.
+A 100 x 100 mm teaching board for an introductory computer science and electronics class. A Raspberry Pi Pico 2 plugs into the middle, and the board surrounds it with things to read and things to control: buttons, knobs, lights, a display, motion, temperature, infrared, sound and a microphone, plus a servo.
 
 It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEnglish/NanoProtoShieldHW) and keeps the same footprint. The surface-mount parts were chosen from JLCPCB stock so that they can be assembled at the factory.
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.3, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.4, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -24,7 +24,7 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | Controller | Raspberry Pi Pico 2 | In sockets, so it can be replaced |
 | Buttons | 4, up, down, left and right | Debounced in hardware, pressed = HIGH |
 | Rotary encoder | EC11E with push switch | Push switch pressed = LOW |
-| Knobs | 3 potentiometers | Knob 3 shares its pin with the light sensor |
+| Knobs | 3 potentiometers | Knob 3 shares its pin with the microphone and light sensor |
 | Light sensor | ALS-PT19 | More light gives a higher reading |
 | Red LEDs | 8, on a shift register | 1 = on |
 | Two-digit display | Common anode, on two shift registers | 0 = segment on |
@@ -33,6 +33,10 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | Temperature | DS18B20 | One data pin |
 | Infrared | TSOP38238 receiver, IR333C-A LED | Both face the top edge of the board. The LED bends over the edge so it can be aimed |
 | Sound | MAX98357A amplifier and speaker | Digital audio (I2S), so it can play music |
+| Microphone | GMI4015 with a TLV9001 amplifier | Analog, for claps, whistles and tones |
+| Servo header | 3 pins, J12 | For one small 9 g servo |
+| Serial socket | 4 pins, J13 | TX, RX, 3.3 V and ground |
+| Battery level | MAX17048 | I2C address 0x36 |
 | I2C sockets | 2 at 3.3 V, 2 at 5 V | Plus a socket for a small OLED screen |
 | Battery | Optional single lithium cell | Charges from USB |
 
@@ -44,10 +48,10 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 
 | Pico pin | Default use | | Pico pin | Default use |
 | --- | --- | --- | --- | --- |
-| GP0 | free | | GP13 | Encoder push |
-| GP1 | free | | GP14 | Infrared receive |
+| GP0 | Serial send (TX) | | GP13 | Encoder push |
+| GP1 | Serial receive (RX) | | GP14 | Infrared receive |
 | GP2 | Encoder A | | GP15 | Infrared send |
-| GP3 | Encoder B | | GP16 | free |
+| GP3 | Encoder B | | GP16 | Servo |
 | GP4 | I2C SDA | | GP17 | Shift register latch |
 | GP5 | I2C SCL | | GP18 | Shift register clock |
 | GP6 | Button up | | GP19 | Shift register data |
@@ -56,16 +60,29 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | GP9 | Button right | | GP22 | RGBW LEDs |
 | GP10 | Sound bit clock | | GP26 | Knob 1 |
 | GP11 | Sound left/right clock | | GP27 | Knob 2 |
-| GP12 | Sound data | | GP28 | Knob 3 or light sensor |
+| GP12 | Sound data | | GP28 | Knob 3, microphone or light sensor |
+
+Every GP pin on the headers has a job now. To use one for something else, take its cap off.
+
+### Interrupts
+
+Every GP pin on the Pico 2 can trigger an interrupt, so any of them works with `attachInterrupt()`. The cheat sheet marks the ones the library uses:
+
+| Pins | Use |
+| --- | --- |
+| GP2, GP3 | The library attaches its own interrupts when the encoder is turned on. Leave these alone |
+| GP6, GP7, GP8, GP9, GP13 | The library can call your function when a button or the encoder push changes. Use that or your own interrupt, not both |
+| GP21 | Carries the motion sensor's interrupt signal. The library does not use it yet |
 
 ### Pin check
 
 Every connection above was checked on 2026-12-23 against the board's netlist, the Pico 2 datasheet and the pin function table in Raspberry Pi's Pico SDK. No pin is used for something it cannot do. Points worth knowing if you change anything:
 
 - **No clashes:** I2C uses the I2C0 block. Sound and the RGBW LEDs can use PIO, which works on any pin, and the sound clocks are on neighbouring pins as the Arduino I2S library needs. The shift register pins also suit the SPI0 block.
-- **Shared PWM:** GP0 and GP16 are the same PWM output. GP14 and GP15 share a PWM timer, which is fine while GP14 is an input.
-- **3.3 V only:** no 5 V signal reaches a Pico pin. The knobs and light sensor run from 3.3 V, and Q1 and Q2 convert the 5 V I2C sockets.
-- **RP2350-E9 chip bug:** on RP2350 stepping A2, an input can leak up to about 120 uA, so anything that pulls it low must be 8.2k or less. R45 (encoder push) is 4.7k for this reason. Do not raise it. R50 is 4.7k as well, which keeps the infrared LED off if GP15 is ever set as an input.
+- **Serial:** GP0 and GP1 are the default pins of `Serial1` (UART0).
+- **Shared PWM:** GP0 and GP16 are the same PWM output, so take care if you use GP0 for `analogWrite()` while a servo is running. GP16 and GP17 share a PWM timer, which is fine because the latch is a plain output. So do GP14 and GP15, which is fine while GP14 is an input.
+- **3.3 V only:** no 5 V signal reaches a Pico pin. The knobs, microphone and light sensor run from 3.3 V, and Q1 and Q2 convert the 5 V I2C sockets.
+- **RP2350-E9 chip bug:** on RP2350 stepping A2, an input can leak up to about 120 uA, so anything that pulls it low must be 8.2k or less. R45 (encoder push) is 4.7k for this reason. Do not raise it. R50 is 4.7k as well, which keeps the infrared LED off if GP15 is ever set as an input. R75 does the same for the servo signal.
 - **At power-up:** the infrared LED stays off. The red LEDs and digits may show a random pattern until the first data is sent.
 - **Not brought out:** RUN, ADC_VREF and 3V3_EN are left unconnected, which is how the Pico expects them when unused.
 
@@ -73,9 +90,30 @@ Every connection above was checked on 2026-12-23 against the board's netlist, th
 
 | Jumper | What it does |
 | --- | --- |
-| JP1 | Connects GP28 to knob 3 (POT3 side) or the light sensor (LIGHT side) |
+| JP1 | One cap picks what GP28 reads: knob 3 (P3), the microphone (MIC) or the light sensor (LT) |
 | JP2 | Remove to silence the speaker |
 | J9 | Fit a cap to blank the red LEDs, the left digit or the right digit |
+
+### Microphone
+
+Put the JP1 cap on MIC and read GP28 with `analogRead()`. In silence it rests near the middle of the range, about 1.65 V. Sound swings it up and down, and louder sound swings it further.
+
+- **Claps:** look for a sudden large swing.
+- **Whistles and tones:** take samples at a steady rate, such as 8,000 per second, and find the strongest frequency.
+- The microphone hears the board's own speaker.
+- Knob 3, the microphone and the light sensor share GP28, so only one works at a time.
+
+### Servo
+
+J12 is for **one small 9 g servo** (SG90 size). The pins are marked S (signal), + (5 V) and - (ground). Most small servos use orange or yellow for signal, red for + and brown or black for -. Check yours first.
+
+The servo shares the 5 V supply with everything else. If the Pico restarts when the servo moves, turn the RGBW LEDs down. Do not hold the servo against a stop, and do not connect a larger one.
+
+### Serial
+
+J13 is a 3.3 V serial port, `Serial1` in code. TX goes to the other device's RX, RX goes to its TX, and the grounds must be joined. Never connect a 5 V serial signal.
+
+To join two of these boards, connect TX to RX, RX to TX and GND to GND. Leave 3V3 unconnected, because each board makes its own.
 
 ## Software
 
@@ -100,8 +138,8 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 - The switch only affects the battery. USB always runs the board, and takes over from the battery when it is connected.
 - A newly connected battery may need USB once before it will run the board.
 - The Pico may restart when USB is unplugged.
-- Code cannot read the battery level.
-- Charging with the RGBW LEDs at full brightness could draw more than 500 mA from USB.
+- Code can read the battery voltage and an estimate of the charge left from the MAX17048 at I2C address 0x36. The estimate assumes a common 4.2 V cell, and is not reliable without a battery fitted.
+- Charging with the RGBW LEDs at full brightness, or with a servo working hard, could draw more than 500 mA from USB.
 
 ## Files
 
@@ -119,7 +157,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 ## Ordering from JLCPCB
 
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
-2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-23. If the quote insists on Standard, check the motion sensor (U1) first.
+2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-23, so check stock and prices again when you order. If the quote insists on Standard, check the motion sensor (U1) first.
 3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector.
 4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2.
 
@@ -132,7 +170,7 @@ Two parts are left out of the assembly files on purpose. They are listed in [`fa
 
 You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for the encoder's 6 mm flatted shaft and, if you want them, an OLED module and a battery. These plug in.
 
-The test points (TP1 to TP30) are bare pads and are left out of both files on purpose.
+The test points (TP1 to TP31) are bare pads and are left out of both files on purpose.
 
 ### Check before ordering
 
@@ -141,7 +179,7 @@ The test points (TP1 to TP30) are bare pads and are left out of both files on pu
 
 ## First-board checks
 
-The top of the board has 30 test points for a meter or scope. They are bare pads with a printed name, so they add no parts to the order. The readings below are calculated from the design. **None has been measured on a real board yet.** Write down what you get on the first one.
+The top of the board has 31 test points for a meter or scope. They are bare pads with a printed name, so they add no parts to the order. The readings below are calculated from the design. **None has been measured on a real board yet.** Write down what you get on the first one.
 
 Measure to GND unless a step says otherwise. There are five GND points. Three of them have a 1 mm hole: solder in a wire loop or a header pin and a clip will hold on to it. The GND pins on J1 and J2 also take a clip.
 
@@ -178,6 +216,12 @@ Fit the caps for one part, run its example, and check before moving on. The puls
 | 5 V I2C sockets | SDA 5V, SCL 5V | The same pulses, but 0 to 5V |
 | RGBW LEDs | RGB IN | Bursts of 3.3 V pulses, about 800,000 bits per second |
 | RGBW LEDs | RGB 8 | The same kind of bursts going into the last LED. If RGB IN has them and this does not, one of the first seven LEDs or its soldering is at fault |
+| Battery level | SDA, SCL | An I2C scan finds 0x36 when a battery is fitted. Its voltage should match a meter on VBAT to about 0.05 V |
+| Microphone | MIC, by TP31 | About 1.65 V in silence. A scope shows it swing when you clap or whistle |
+| Servo header | S on J12 | A 3.3 V pulse, 1 to 2 ms long, 50 times a second. Check this before plugging in a servo |
+| Servo | 5V | Stays above 4.4 V while the servo moves |
+| Serial socket | RX | 3.3 V at rest |
+| Serial socket | TX joined to RX with a wire | Whatever the code sends on Serial1 comes back |
 | Red LEDs, digits | CHAIN1, CHAIN2 | 0 to 3.3 V pulses while data shifts out. CHAIN1 leaves the red LED register, CHAIN2 leaves the left digit register |
 | Sound | LRCLK | A square wave at the sample rate, such as 44.1 kHz |
 | Sound | BCLK | A square wave at 32 or 64 times LRCLK |
@@ -235,6 +279,7 @@ To test the reversed-battery guard, use only the bench supply at 3.7 V with a 50
 | IR K | TP23 | Infrared LED cathode |
 | CHAIN1 | TP24 | Red LED register to left digit register |
 | CHAIN2 | TP25 | Left digit register to right digit register |
+| MIC | TP31 | Amplified microphone signal. The microphone itself also has MIC printed beside it |
 | GND | TP26 to TP30 | Ground. TP28, TP29 and TP30 have holes |
 
 TP names are not printed on the board. To find a test point, look for its printed name.
