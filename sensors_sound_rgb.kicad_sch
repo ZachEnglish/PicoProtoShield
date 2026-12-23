@@ -2709,6 +2709,6 @@
 (pin "1" (uuid "69fbdbee-6e62-5f82-80c6-9b67a45fe6b0"))
 (instances (project "PicoProtoShield" (path "/f641df5c-1ac7-536b-8110-9e12e67df96b/d648d84f-42a9-572b-8345-7ebb69514e0e" (reference "TP23") (unit 1)))))
 (label "IR_LED_K" (at 391.16 53.34 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6372a01c-74a4-54bb-9188-9b86beadfaa9"))
-(label "RGB_IN" (at 49.53 219.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2c47815b-27c3-5415-a709-e88ac2c98d17"))
-(label "IR_LED_K" (at 373.38 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cc10efae-a097-5305-a10c-81646364f41b"))
+(label "RGB_IN" (at 52.07 219.71 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2c47815b-27c3-5415-a709-e88ac2c98d17"))
+(label "IR_LED_K" (at 373.38 66.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cc10efae-a097-5305-a10c-81646364f41b"))
 (embedded_fonts no))
