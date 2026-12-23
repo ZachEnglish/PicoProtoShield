@@ -96,15 +96,16 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `PicoProtoShield-schematic.pdf` | The schematic, for reading without KiCad |
 | `*.kicad_sch`, `PicoProtoShield.kicad_pcb` | Schematic sheets and board layout |
 | `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
-| `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result |
+| `PicoProtoShield-top.png`, `PicoProtoShield-bottom.png` | Pictures of the board |
+| `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
 | `fab/` | Files for ordering |
 
 ## Ordering from JLCPCB
 
-1. Upload the Gerber zip from `fab/`. The board has 2 layers and measures 100 x 100 mm.
+1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
 2. Turn on assembly for the top side, then upload `fab/bom.csv` and `fab/placement.csv`.
 3. Check the position and rotation of every part in the preview, especially the chips, diodes and LEDs.
-4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED, battery connector and battery switch.
+4. Buy and solder the parts in [`fab/hand-fit.csv`](fab/hand-fit.csv) yourself. These are the through-hole parts: headers and sockets, knobs, encoder, speaker, infrared LED, battery connector and battery switch. The part number on the Pico 2 line is for its 20-pin sockets: buy two of those per board, and buy the Pico 2 separately.
 
 ### Check before ordering
 
