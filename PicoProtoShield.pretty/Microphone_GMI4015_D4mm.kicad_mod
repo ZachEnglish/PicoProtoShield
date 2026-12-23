@@ -27,4 +27,15 @@
 	(pad "1" smd rect (at -0.64 0) (size 1 1.5) (layers "F.Cu" "F.Mask" "F.Paste"))
 	(pad "2" smd rect (at 0.64 0) (size 1 1.5) (layers "F.Cu" "F.Mask" "F.Paste"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Microphone_GMI4015_D4mm.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

@@ -150,6 +150,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `PicoProtoShield-schematic.pdf` | The schematic, for reading without KiCad |
 | `*.kicad_sch`, `PicoProtoShield.kicad_pcb` | Schematic sheets and board layout |
 | `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
+| `PicoProtoShield.3dshapes/` | Simple 3D shapes for parts that KiCad has no model of. They are for pictures only: heights and small details are approximate |
 | `PicoProtoShield-top.png`, `PicoProtoShield-bottom.png` | Pictures of the board |
 | `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result from Rev 1.1, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
 | `docs/` | The pin cheat sheet as PDF, PNG and SVG |

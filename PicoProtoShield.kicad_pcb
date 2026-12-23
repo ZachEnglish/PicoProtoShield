@@ -4439,7 +4439,7 @@
 			(uuid "496b1d2f-571d-43b6-8610-fde75c0dbf2c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Runtron_RM-065_Vertical.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Potentiometer_RM-065.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10476,7 +10476,7 @@
 			(uuid "9f9f3e21-cda0-4563-b449-1cc3f8c5993c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Runtron_RM-065_Vertical.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Potentiometer_RM-065.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12888,6 +12888,17 @@
 			(uuid "ab0cb01e-7c4d-493a-8a7f-2b978fc21208")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/LED_D5.0mm_BentOverEdge.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "PicoProtoShield:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
@@ -13951,7 +13962,7 @@
 			(uuid "b7081c02-7d80-407d-9388-386770dbca4b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Runtron_RM-065_Vertical.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Potentiometer_RM-065.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15588,6 +15599,17 @@
 			(uuid "ffa6a5d1-ec14-561d-a2e3-cd2318ee0d62")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Microphone_GMI4015_D4mm.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -17717,6 +17739,17 @@
 			(uuid "fa5e7722-8f0b-4854-b8b7-aa64b4d0c7a4")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SW_SK12D07VG4.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -20001,6 +20034,17 @@
 			(uuid "d1b2121a-67d2-4adb-a808-c9904dd3ef02")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/ALS-PT19.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -27913,7 +27957,7 @@
 			(uuid "cd285b56-c061-4155-be97-72c324a065fd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/TQFN-16_3x3mm.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29262,7 +29306,7 @@
 			(uuid "3129d64e-a348-49e1-be78-9307846f18ee")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SW_Push_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29669,7 +29713,7 @@
 			(uuid "a8c26bbc-5d7e-4093-855f-52c8265158d6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SOIC-8_3.9x4.9mm.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30638,7 +30682,7 @@
 			(uuid "9fe8e113-510d-4a47-af6f-ab38bfed5b31")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SW_Push_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -31277,7 +31321,7 @@
 			(uuid "b6f85c9e-ed86-4e0f-b8fd-5381f7f536c0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Rotary_Encoder.3dshapes/RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/RotaryEncoder_EC11E.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35954,7 +35998,7 @@
 			(uuid "57a82666-c43b-4275-9ffa-17391de04e81")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SW_Push_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -39136,6 +39180,17 @@
 			(uuid "19b772ec-86de-49a0-ba68-3ac9d70ba7fd")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Speaker_FS-2308_D23mm.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_SO:SO-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -40289,7 +40344,7 @@
 			(uuid "4ba5a2f1-3134-5482-ad28-4cf11957b6d4")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/TDFN-8_2x2mm.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -45588,6 +45643,17 @@
 			(uuid "f7275680-0a21-4a51-9f3d-32b88eac4410")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/Display_GS5624AR-G.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -46462,7 +46528,7 @@
 			(uuid "3e6dec78-e711-48bc-8661-ddb82b37504a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/PicoProtoShield.3dshapes/SW_Push_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
