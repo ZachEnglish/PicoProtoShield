@@ -1,5 +1,5 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "9.99") (uuid "ebedb26e-5223-571e-b122-d0b34b0f0b8f") (paper "A3")
-(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.4") (company "Zach English") (comment 1 "Battery and power"))
+(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.5") (company "Zach English") (comment 1 "Battery and power"))
 (lib_symbols
 	(symbol "PicoProtoShield:MAX17048"
 		(pin_names (offset 0.762))

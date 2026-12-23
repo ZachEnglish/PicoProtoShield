@@ -1386,26 +1386,23 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "Selector_2x03"
+	(symbol "Selector_1x03"
 		(pin_names (offset 0.762))
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "JP" (at 0 8.255 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "Selector_2x03" (at 0 5.715 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "Selector_1x03" (at 0 5.715 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Three-way selector: one cap joins one input to the output" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Selector_2x03_0_1"
-			(rectangle (start -7.62 3.81) (end 7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
+		(property "Description" "Selector: one cap joins the knob or the sensor to the output" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Selector_1x03_0_1"
+			(rectangle (start -6.35 3.81) (end 6.35 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "Selector_2x03_1_1"
-			(pin passive line (at -10.16 2.54 0) (length 2.54) (name "KNOB" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at -10.16 0 0) (length 2.54) (name "MIC" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at -10.16 -2.54 0) (length 2.54) (name "LIGHT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at 10.16 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at 10.16 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at 10.16 -2.54 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+		(symbol "Selector_1x03_1_1"
+			(pin passive line (at -8.89 2.54 0) (length 2.54) (name "KNOB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at -8.89 -2.54 0) (length 2.54) (name "SENSOR" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at 8.89 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 		)
 		(embedded_fonts no)
 	)

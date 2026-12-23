@@ -1,5 +1,5 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "9.99") (uuid "33935420-3711-5b8a-ab38-3a2375fad272") (paper "A3")
-(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.4") (company "Zach English") (comment 1 "Motion, temperature, infrared, sound and RGB"))
+(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.5") (company "Zach English") (comment 1 "Motion, temperature, infrared, sound and RGB"))
 (lib_symbols
 	(symbol "PicoProtoShield:TLV9001"
 		(pin_names (offset 0.762) (hide yes))
@@ -3095,7 +3095,7 @@
 (instances (project "PicoProtoShield" (path "/f641df5c-1ac7-536b-8110-9e12e67df96b/d648d84f-42a9-572b-8345-7ebb69514e0e" (reference "TP31") (unit 1)))))
 (wire (pts (xy 347.98 137.16) (xy 347.98 139.7)) (stroke (width 0) (type default)) (uuid "153dbd12-b9ae-526c-96bf-d0026fbfcbde"))
 (global_label "MIC_OUT" (shape passive) (at 347.98 139.7 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "37ff6c71-9466-50c1-948b-d184660a251f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 347.98 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(text "Rests near 1.65 V, swings with sound.\nGain = 1 + 100k / 1k = 101.\nJP1 picks it for GP28." (exclude_from_sim no) (at 248.92 175.26 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "29852cb2-b831-557a-a437-182020832478"))
+(text "Rests near 1.65 V, swings with sound.\nGain = 1 + 100k / 1k = 101.\nJP3 picks it for GP27." (exclude_from_sim no) (at 248.92 175.26 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "29852cb2-b831-557a-a437-182020832478"))
 (rectangle (start 360.68 111.76) (end 406.4 147.32) (stroke (width 0.2) (type dash) (color 90 90 90 1)) (fill (type none)) (uuid "978da70c-5af8-5150-86fc-88e947893159"))
 (text "23  SERVO" (exclude_from_sim no) (at 362.585 113.665 0) (effects (font (size 2.2 2.2) (bold yes)) (justify left top)) (uuid "ca036487-7d8d-580e-acac-7aef269d9051"))
 (symbol (lib_id "Device:R") (at 377.19 125.73 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1fd3a447-22e2-5fac-9de1-77d0f4c2c92f")

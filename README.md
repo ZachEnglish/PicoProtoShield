@@ -6,7 +6,7 @@ It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEngl
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.4, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.5, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -24,7 +24,7 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | Controller | Raspberry Pi Pico 2 | In sockets, so it can be replaced |
 | Buttons | 4, up, down, left and right | Debounced in hardware, pressed = HIGH |
 | Rotary encoder | EC11E with push switch | Push switch pressed = LOW |
-| Knobs | 3 potentiometers | Knob 3 shares its pin with the microphone and light sensor |
+| Knobs | 3 potentiometers | Knob 2 shares its pin with the microphone, and knob 3 with the light sensor |
 | Light sensor | ALS-PT19 | More light gives a higher reading |
 | Red LEDs | 8, on a shift register | 1 = on |
 | Two-digit display | Common anode, on two shift registers | 0 = segment on |
@@ -59,8 +59,8 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | GP8 | Button left | | GP21 | Motion interrupt |
 | GP9 | Button right | | GP22 | RGBW LEDs |
 | GP10 | Sound bit clock | | GP26 | Knob 1 |
-| GP11 | Sound left/right clock | | GP27 | Knob 2 |
-| GP12 | Sound data | | GP28 | Knob 3, microphone or light sensor |
+| GP11 | Sound left/right clock | | GP27 | Knob 2 or microphone |
+| GP12 | Sound data | | GP28 | Knob 3 or light sensor |
 
 Every GP pin on the headers has a job now. To use one for something else, take its cap off.
 
@@ -90,18 +90,19 @@ Every connection above was checked on 2026-12-23 against the board's netlist, th
 
 | Jumper | What it does |
 | --- | --- |
-| JP1 | One cap picks what GP28 reads: knob 3 (P3), the microphone (MIC) or the light sensor (LT) |
+| JP1 | Connects GP28 to knob 3 (POT3 side) or the light sensor (LIGHT side) |
+| JP3 | Connects GP27 to knob 2 (POT2 side) or the microphone (MIC side) |
 | JP2 | Remove to silence the speaker |
 | J9 | Fit a cap to blank the red LEDs, the left digit or the right digit |
 
 ### Microphone
 
-Put the JP1 cap on MIC and read GP28 with `analogRead()`. In silence it rests near the middle of the range, about 1.65 V. Sound swings it up and down, and louder sound swings it further.
+Put the JP3 cap on the MIC side and read GP27 with `analogRead()`. In silence it rests near the middle of the range, about 1.65 V. Sound swings it up and down, and louder sound swings it further.
 
 - **Claps:** look for a sudden large swing.
 - **Whistles and tones:** take samples at a steady rate, such as 8,000 per second, and find the strongest frequency.
 - The microphone hears the board's own speaker.
-- Knob 3, the microphone and the light sensor share GP28, so only one works at a time.
+- Knob 2 and the microphone share GP27, so only one works at a time. The microphone and the light sensor can be used together.
 
 ### Servo
 
