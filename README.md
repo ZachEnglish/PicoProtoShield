@@ -6,7 +6,7 @@ It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEngl
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.2, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.3, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -116,10 +116,112 @@ Two parts are left out of the assembly files on purpose. They are listed in [`fa
 
 You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for the encoder's 6 mm flatted shaft and, if you want them, an OLED module and a battery. These plug in.
 
+The test points (TP1 to TP30) are bare pads and are left out of both files on purpose.
+
 ### Check before ordering
 
 - The OLED sockets are in the same place relative to each other as on the old NanoProtoShield, with the same pin order, so the same module fits. Check the labels on any other module: J8 reads GND, VCC, SCL, SDA, and some modules swap VCC and GND.
 - The motion sensor is sold as LSM6DSVQTR, a code that ST's LSM6DSV datasheet does not list. The board treats it as an LSM6DSV, which has the same package and pins. On the first board, check that register 0x0F reads 0x70. The older LSM6DS3TR-C (C967633, register 0x0F reads 0x6A) fits the same spot, but JLCPCB only fits it with Standard assembly. If LSM6DSVQTR (C17496470) sells out, LSM6DSVETR (C41785564) is the first replacement to try: it costs more, uses the same pads, and allows Economic assembly.
+
+## First-board checks
+
+The top of the board has 30 test points for a meter or scope. They are bare pads with a printed name, so they add no parts to the order. The readings below are calculated from the design. **None has been measured on a real board yet.** Write down what you get on the first one.
+
+Measure to GND unless a step says otherwise. There are five GND points. Three of them have a 1 mm hole: solder in a wire loop or a header pin and a clip will hold on to it. The GND pins on J1 and J2 also take a clip.
+
+> **Two places are not GND.** Never put a scope's ground clip on SPK+ or SPK- (both are driven) or on BAT- (that bypasses the battery protection).
+
+### 1. No power, no Pico, no battery
+
+| Check | Expect |
+| --- | --- |
+| Resistance from VBUS, 5V, 3V3, 5V LED and VBAT to GND | Not a short. The reading may climb as capacitors charge |
+
+### 2. USB only
+
+Take all the jumper caps off J1 and J2, fit the Pico and plug in USB. Unplug at once if anything gets hot.
+
+| Point | Expect |
+| --- | --- |
+| VBUS | 4.75 to 5.25 V |
+| 5V | 0.2 to 0.5 V below VBUS |
+| 3V3 | 3.2 to 3.4 V |
+| 5V LED | 0.2 to 0.5 V below 5V. It must stay under 4.9 V, or 3.3 V data may be too low for the RGBW LEDs |
+| IR V | Just under 3V3 |
+| SDA, SCL | Same as 3V3 |
+| SDA 5V, SCL 5V | Same as 5V |
+| VBAT, no battery fitted | Up to about 4.2 V, and it may jump around |
+
+### 3. Each part in turn
+
+Fit the caps for one part, run its example, and check before moving on. The pulses need a scope or logic analyser. A meter only shows an average.
+
+| Part | Point | Expect |
+| --- | --- | --- |
+| Motion sensor | SDA, SCL | 0 to 3.3 V pulses while reading. The sensor answers at 0x6A, and register 0x0F should read 0x70 |
+| 5 V I2C sockets | SDA 5V, SCL 5V | The same pulses, but 0 to 5V |
+| RGBW LEDs | RGB IN | Bursts of 3.3 V pulses, about 800,000 bits per second |
+| RGBW LEDs | RGB 8 | The same kind of bursts going into the last LED. If RGB IN has them and this does not, one of the first seven LEDs or its soldering is at fault |
+| Red LEDs, digits | CHAIN1, CHAIN2 | 0 to 3.3 V pulses while data shifts out. CHAIN1 leaves the red LED register, CHAIN2 leaves the left digit register |
+| Sound | LRCLK | A square wave at the sample rate, such as 44.1 kHz |
+| Sound | BCLK | A square wave at 32 or 64 times LRCLK |
+| Sound | DIN | Changing data while a sound plays, flat for silence |
+| Sound | SPK+, SPK- | Fast switching between 0 and 5V while playing. A meter reads roughly half of 5V on each |
+| Infrared receiver | IR RX | 3.3 V at rest, drops to 0 V in bursts when a remote is aimed at it |
+| Infrared LED (fitted) | IR TX | 0 V at rest, 3.3 V bursts at about 38 kHz when sending |
+| Infrared LED (fitted) | IR K | High at rest, and pulled close to 0 V each time IR TX goes high |
+
+### 4. Battery
+
+Do this last. For the first try, a bench supply set to 3.7 V with a 100 mA limit is safer than a real cell. Turn SW6 off and check + and - before connecting.
+
+| Step | Point | Expect |
+| --- | --- | --- |
+| Battery connected, switch off, no USB | BAT+ measured to BAT- | The battery's own voltage |
+| | VBAT | The same, within 0.1 V. If it reads 0 V, plug USB in once to wake the protection chip (only with a real cell, because a bench supply must not be charged) |
+| | BAT- | Within 0.05 V of GND |
+| | SW | Near 0 V |
+| Switch on, no USB. Raise a bench supply's limit to 1 A first | SW | Same as VBAT |
+| | 5V | 4.5 to 4.9 V |
+| | 3V3 | 3.2 to 3.4 V |
+| | VBUS | Near 0 V |
+| USB plugged in as well, real cell only | SW | Drops well below VBAT, because USB has taken over |
+| | VBAT | Rises slowly to about 4.2 V as the cell charges, then the green light comes on |
+
+To test the reversed-battery guard, use only the bench supply at 3.7 V with a 50 mA limit, with USB unplugged. Connect it backwards: the supply should show almost no current, and VBAT should stay near 0 V. Do not try this with a real cell.
+
+### Where the test points connect
+
+| Printed name | In the schematic | Signal |
+| --- | --- | --- |
+| VBUS | TP1 | USB 5 V from the Pico |
+| 5V | TP2 | Main 5 V supply |
+| 3V3 | TP3 | 3.3 V from the Pico |
+| 5V LED | TP4 | RGBW LED supply, after diode D19 |
+| BAT+ | TP5 | Battery plug, + pin |
+| BAT- | TP6 | Battery plug, - pin |
+| VBAT | TP7 | Battery after the reversed-plug guard, and the charger output |
+| SW | TP8 | Battery after the switch, input to the 5 V converter |
+| RGB IN | TP9 | Data into the first RGBW LED |
+| RGB 8 | TP10 | Data into the eighth RGBW LED |
+| BCLK | TP11 | Sound bit clock |
+| LRCLK | TP12 | Sound left/right clock |
+| DIN | TP13 | Sound data |
+| SPK+ | TP14 | Amplifier output +, before jumper JP2 |
+| SPK- | TP15 | Amplifier output - |
+| SDA | TP16 | I2C data, 3.3 V side |
+| SCL | TP17 | I2C clock, 3.3 V side |
+| SDA 5V | TP18 | I2C data, 5 V side |
+| SCL 5V | TP19 | I2C clock, 5 V side |
+| IR V | TP20 | Infrared receiver supply |
+| IR RX | TP21 | Infrared receiver output |
+| IR TX | TP22 | Infrared LED drive from the Pico |
+| IR K | TP23 | Infrared LED cathode |
+| CHAIN1 | TP24 | Red LED register to left digit register |
+| CHAIN2 | TP25 | Left digit register to right digit register |
+| GND | TP26 to TP30 | Ground. TP28, TP29 and TP30 have holes |
+
+TP names are not printed on the board. To find a test point, look for its printed name.
 
 ## License
 
