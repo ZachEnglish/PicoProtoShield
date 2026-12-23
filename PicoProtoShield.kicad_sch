@@ -7,7 +7,7 @@
 	(title_block
 		(title "PicoProtoShield")
 		(date "2026-12-23")
-		(rev "1.3")
+		(rev "1.4")
 		(company "Zach English")
 		(comment 1 "Pico 2, jumper headers, power and I2C")
 	)
@@ -4413,28 +4413,6 @@
 		)
 		(uuid "1ecb0f6b-f1c3-5744-b06b-3ef49efdade6")
 	)
-	(text "GP1 spare"
-		(exclude_from_sim no)
-		(at 102.87 70.358 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-			)
-			(justify left top)
-		)
-		(uuid "23d5c08f-ab73-52bd-9045-4e29f9d0dc55")
-	)
-	(text "GP0 spare"
-		(exclude_from_sim no)
-		(at 102.87 67.818 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-			)
-			(justify left top)
-		)
-		(uuid "2d4a25cf-6dfe-5067-b9ef-515fa3d3157d")
-	)
 	(text "2  POWER"
 		(exclude_from_sim no)
 		(at 14.605 161.925 0)
@@ -4502,17 +4480,6 @@
 			(justify left top)
 		)
 		(uuid "8b021927-bd61-5d4e-8482-9d31b849c81f")
-	)
-	(text "GP16 spare"
-		(exclude_from_sim no)
-		(at 307.34 116.078 0)
-		(effects
-			(font
-				(size 1.1 1.1)
-			)
-			(justify left top)
-		)
-		(uuid "8fef0bc4-c3ac-5d95-911d-ad0406d2f031")
 	)
 	(text "Rail capacitors, near the Pico"
 		(exclude_from_sim no)
@@ -4676,10 +4643,6 @@
 		(uuid "73b1009d-e225-5504-a6cf-4b0699b199c4")
 	)
 	(no_connect
-		(at 116.84 71.12)
-		(uuid "78a811aa-bbb0-584f-9b1a-d5cadb53a5aa")
-	)
-	(no_connect
 		(at 276.86 231.14)
 		(uuid "7bae771d-0504-5131-bc4b-f28f392ced79")
 	)
@@ -4700,10 +4663,6 @@
 		(uuid "9cd36db3-8944-5d38-90c2-4a85635e6c29")
 	)
 	(no_connect
-		(at 116.84 68.58)
-		(uuid "b017b2f3-fefb-518b-ac18-68af8fae4f6e")
-	)
-	(no_connect
 		(at 232.41 99.06)
 		(uuid "b45416aa-1a2e-54af-8542-0ae2f82e2a21")
 	)
@@ -4714,10 +4673,6 @@
 	(no_connect
 		(at 186.69 68.58)
 		(uuid "bfc627d6-eadd-573b-90bf-5408f117b3ae")
-	)
-	(no_connect
-		(at 304.8 116.84)
-		(uuid "f6545fe8-a8e4-57fa-8d67-0f0579838fad")
 	)
 	(no_connect
 		(at 304.8 71.12)
@@ -13829,6 +13784,9 @@
 (instances (project "PicoProtoShield" (path "/f641df5c-1ac7-536b-8110-9e12e67df96b" (reference "TP30") (unit 1)))))
 (global_label "GND" (shape passive) (at 375.92 139.7 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b5afea36-39e0-54a8-b883-9f64706d2d34") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 375.92 139.7 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (text "Test points: bare pads for a meter or scope. The README has the expected reading at each one. More are on sheets 2, 4 and 5." (exclude_from_sim no) (at 17.78 127 0) (effects (font (size 1.3 1.3)) (justify left top)) (uuid "dc447122-61ce-5ac0-b107-1335d9c44f0d"))
+(global_label "SER_TX" (shape output) (at 116.84 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "561e95c2-7977-5cd8-af04-b278fff54652") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 68.58 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "SER_RX" (shape input) (at 116.84 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ebdc6ec8-fe65-5986-a069-e46f54391aed") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 116.84 71.12 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "SERVO" (shape output) (at 304.8 116.84 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "161b4e0b-ad8c-531a-b2ac-86cf3cfcdc8c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 304.8 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))))
 	(sheet_instances
 		(path "/"
 			(page "1")
