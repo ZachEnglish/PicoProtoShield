@@ -17608,7 +17608,7 @@
 				)
 			)
 		)
-		(property "Value" "LSM6DSVETR"
+		(property "Value" "LSM6DSVQTR"
 			(at 0 2.2 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17654,7 +17654,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C41785564"
+		(property "LCSC" "C17496470"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
