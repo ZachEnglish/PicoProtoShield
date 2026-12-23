@@ -38,6 +38,10 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 
 ## Pin map
 
+[![Pin cheat sheet](docs/PicoProtoShield-pins.png)](docs/PicoProtoShield-pins.pdf)
+
+[Print the one-page PDF](docs/PicoProtoShield-pins.pdf) (US Letter).
+
 | Pico pin | Default use | | Pico pin | Default use |
 | --- | --- | --- | --- | --- |
 | GP0 | free | | GP13 | Encoder push |
@@ -53,6 +57,17 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | GP10 | Sound bit clock | | GP26 | Knob 1 |
 | GP11 | Sound left/right clock | | GP27 | Knob 2 |
 | GP12 | Sound data | | GP28 | Knob 3 or light sensor |
+
+### Pin check
+
+Every connection above was checked on 2026-12-23 against the board's netlist, the Pico 2 datasheet and the pin function table in Raspberry Pi's Pico SDK. No pin is used for something it cannot do. Points worth knowing if you change anything:
+
+- **No clashes:** I2C uses the I2C0 block. Sound and the RGBW LEDs can use PIO, which works on any pin, and the sound clocks are on neighbouring pins as the Arduino I2S library needs. The shift register pins also suit the SPI0 block.
+- **Shared PWM:** GP0 and GP16 are the same PWM output. GP14 and GP15 share a PWM timer, which is fine while GP14 is an input.
+- **3.3 V only:** no 5 V signal reaches a Pico pin. The knobs and light sensor run from 3.3 V, and Q1 and Q2 convert the 5 V I2C sockets.
+- **RP2350-E9 chip bug:** on RP2350 stepping A2, an input can leak up to about 120 uA, so anything that pulls it low must be 8.2k or less. R45 (encoder push) is 4.7k for this reason. Do not raise it. R50 is 4.7k as well, which keeps the infrared LED off if GP15 is ever set as an input.
+- **At power-up:** the infrared LED stays off. The red LEDs and digits may show a random pattern until the first data is sent.
+- **Not brought out:** RUN, ADC_VREF and 3V3_EN are left unconnected, which is how the Pico expects them when unused.
 
 ### Other jumpers
 
@@ -98,6 +113,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
 | `PicoProtoShield-top.png`, `PicoProtoShield-bottom.png` | Pictures of the board |
 | `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result from Rev 1.1, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
+| `docs/` | The pin cheat sheet as PDF, PNG and SVG |
 | `fab/` | Files for ordering |
 
 ## Ordering from JLCPCB
