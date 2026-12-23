@@ -29,7 +29,7 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | Red LEDs | 8, on a shift register | 1 = on |
 | Two-digit display | Common anode, on two shift registers | 0 = segment on |
 | RGBW LEDs | 8 x SKC6812RGBW | One data pin |
-| Motion sensor | LSM6DS3TR-C | Accelerometer and gyroscope, I2C address 0x6A |
+| Motion sensor | LSM6DSV (LSM6DSVETR) | Accelerometer and gyroscope, I2C address 0x6A |
 | Temperature | DS18B20 | One data pin |
 | Infrared | TSOP38238 receiver, IR333C-A LED | Both face the top edge of the board. The LED bends over the edge so it can be aimed |
 | Sound | MAX98357A amplifier and speaker | Digital audio (I2S), so it can play music |
@@ -103,7 +103,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 ## Ordering from JLCPCB
 
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
-2. Turn on assembly for the top side and choose **Standard** assembly. JLCPCB lists the motion sensor (U1) as Standard only. Let JLCPCB add the edge rails and fiducials that Standard assembly needs.
+2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-23. If the quote insists on Standard, check the motion sensor (U1) first.
 3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector.
 4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2.
 
@@ -119,6 +119,7 @@ You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for th
 ### Check before ordering
 
 - The OLED sockets are in the same place relative to each other as on the old NanoProtoShield, with the same pin order, so the same module fits. Check the labels on any other module: J8 reads GND, VCC, SCL, SDA, and some modules swap VCC and GND.
+- The motion sensor is sold as LSM6DSVETR, a code that ST's LSM6DSV datasheet does not list. The board treats it as an LSM6DSV, which has the same package and pins. On the first board, check that register 0x0F reads 0x70. The older LSM6DS3TR-C (C967633, register 0x0F reads 0x6A) fits the same spot, but JLCPCB only fits it with Standard assembly.
 
 ## License
 
