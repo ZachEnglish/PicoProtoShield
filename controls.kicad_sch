@@ -1,5 +1,5 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "9.99") (uuid "0f9c38b4-ff29-5cba-88e3-7a44dc0e2343") (paper "A3")
-(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.5") (company "Zach English") (comment 1 "Buttons, encoder, knobs and light sensor"))
+(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.6") (company "Zach English") (comment 1 "Buttons, encoder, knobs and light sensor"))
 (lib_symbols
 	(symbol "PicoProtoShield:Selector_1x03"
 		(pin_names (offset 0.762))

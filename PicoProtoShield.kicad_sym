@@ -1275,26 +1275,26 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TLV9001"
+	(symbol "LMV321"
 		(pin_names (offset 0.762) (hide yes))
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 2.54 5.08 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "TLV9001" (at 2.54 -5.08 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "LMV321" (at 2.54 -5.08 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Rail-to-rail op-amp, 1 MHz, SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "TLV9001_0_1"
+		(property "Description" "Op-amp with rail-to-rail output, 1 MHz, SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "LMV321_0_1"
 			(polyline (pts (xy -5.08 5.08) (xy -5.08 -5.08) (xy 5.08 0) (xy -5.08 5.08)) (stroke (width 0.254) (type default)) (fill (type background)))
 			(text "+" (at -3.81 2.54 0) (effects (font (size 1.27 1.27))))
 			(text "-" (at -3.81 -2.54 0) (effects (font (size 1.27 1.27))))
 		)
-		(symbol "TLV9001_1_1"
-			(pin output line (at 7.62 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+		(symbol "LMV321_1_1"
+			(pin output line (at 7.62 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 			(pin power_in line (at 0 -7.62 90) (length 5.08) (name "V-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-			(pin input line (at -7.62 2.54 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
-			(pin input line (at -7.62 -2.54 0) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+			(pin input line (at -7.62 2.54 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin input line (at -7.62 -2.54 0) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 			(pin power_in line (at 0 7.62 270) (length 5.08) (name "V+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
 		)
 		(embedded_fonts no)
@@ -1319,20 +1319,20 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "MAX17048"
+	(symbol "CW2015"
 		(pin_names (offset 0.762))
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U" (at 0 13.97 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "MAX17048" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "CW2015" (at 0 11.43 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Battery level gauge for one lithium cell, I2C address 0x36" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "MAX17048_0_1"
+		(property "Description" "Battery level gauge for one lithium cell, I2C address 0x62" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "CW2015_0_1"
 			(rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
-		(symbol "MAX17048_1_1"
+		(symbol "CW2015_1_1"
 			(pin input line (at -10.16 7.62 0) (length 2.54) (name "CELL" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 			(pin power_in line (at -10.16 5.08 0) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 			(pin input line (at -10.16 0 0) (length 2.54) (name "QSTRT" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
@@ -1403,28 +1403,6 @@
 			(pin passive line (at -8.89 2.54 0) (length 2.54) (name "KNOB" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at -8.89 -2.54 0) (length 2.54) (name "SENSOR" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at 8.89 0 180) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-		)
-		(embedded_fonts no)
-	)
-	(symbol "CP"
-		(pin_numbers (hide yes)) (pin_names (offset 0.254) (hide yes))
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "C" (at 3.175 1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "CP" (at 3.175 -1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Polarised capacitor, pin 1 is +" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "CP_0_1"
-			(rectangle (start -2.286 0.508) (end 2.286 1.016) (stroke (width 0) (type default)) (fill (type none)))
-			(rectangle (start 2.286 -0.508) (end -2.286 -1.016) (stroke (width 0) (type default)) (fill (type outline)))
-			(polyline (pts (xy -1.778 2.286) (xy -0.762 2.286)) (stroke (width 0.254) (type default)) (fill (type none)))
-			(polyline (pts (xy -1.27 2.794) (xy -1.27 1.778)) (stroke (width 0.254) (type default)) (fill (type none)))
-		)
-		(symbol "CP_1_1"
-			(pin passive line (at 0 3.81 270) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-			(pin passive line (at 0 -3.81 90) (length 2.794) (name "" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 		)
 		(embedded_fonts no)
 	)

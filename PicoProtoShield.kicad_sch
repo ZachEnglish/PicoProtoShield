@@ -7,7 +7,7 @@
 	(title_block
 		(title "PicoProtoShield")
 		(date "2026-12-23")
-		(rev "1.5")
+		(rev "1.6")
 		(company "Zach English")
 		(comment 1 "Pico 2, jumper headers, power and I2C")
 	)
@@ -4470,7 +4470,7 @@
 		)
 		(uuid "6b1a851b-7909-535e-bf5d-caa5d22a8754")
 	)
-	(text "USB power reaches VSYS through the Pico's own diode.\nJ7 is for an external supply: 5.5 V MAX.\nKeep the total 3V3 load under 300 mA. The optional battery is on sheet 5."
+	(text "USB power reaches VSYS through the Pico's own diode.\nJ7 is for an external supply: 5.5 V MAX. Its holes are left empty.\nKeep the total 3V3 load under 300 mA. The optional battery is on sheet 5."
 		(exclude_from_sim no)
 		(at 17.78 168.91 0)
 		(effects
@@ -10293,10 +10293,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
+		(in_pos_files no)
+		(dnp yes)
 		(uuid "6eab683f-7a8b-5151-9dea-a85431f80ad6")
 		(property "Reference" "J7"
 			(at 35.56 193.548 0)

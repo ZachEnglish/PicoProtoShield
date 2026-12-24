@@ -6,7 +6,7 @@ It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEngl
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.5, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.6, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -33,10 +33,10 @@ Header rows line up with the Pico's own pins. Rows marked NC are not connected.
 | Temperature | DS18B20 | One data pin |
 | Infrared | TSOP38238 receiver, IR333C-A LED | Both face the top edge of the board. The LED bends over the edge so it can be aimed |
 | Sound | MAX98357A amplifier and speaker | Digital audio (I2S), so it can play music |
-| Microphone | GMI4015 with a TLV9001 amplifier | Analog, for claps, whistles and tones |
+| Microphone | GMI4015 with an LMV321 amplifier | Analog, for claps, whistles and tones |
 | Servo header | 3 pins, J12 | For one small 9 g servo |
 | Serial socket | 4 pins, J13 | TX, RX, 3.3 V and ground |
-| Battery level | MAX17048 | I2C address 0x36 |
+| Battery level | CW2015 | I2C address 0x62 |
 | I2C sockets | 2 at 3.3 V, 2 at 5 V | Plus a socket for a small OLED screen |
 | Battery | Optional single lithium cell | Charges from USB |
 
@@ -92,7 +92,7 @@ Every connection above was checked on 2026-12-23 against the board's netlist, th
 | --- | --- |
 | JP1 | Connects GP28 to knob 3 (POT3 side) or the light sensor (LIGHT side) |
 | JP3 | Connects GP27 to knob 2 (POT2 side) or the microphone (MIC side) |
-| JP2 | Remove to silence the speaker |
+| GP10 (on J1) | Remove to silence the speaker |
 | J9 | Fit a cap to blank the red LEDs, the left digit or the right digit |
 
 ### Microphone
@@ -123,7 +123,7 @@ The Arduino library and examples are in [PicoProtoShieldLibrary](https://github.
 ## Power
 
 - **USB:** plug into the Pico. This is the normal way to run the board.
-- **External supply (J7):** 5.5 V maximum. Watch the + and - marks.
+- **External supply (J7):** the factory leaves these two holes empty. To use them, solder in a 1x02 socket or two wires. 5.5 V maximum. Watch the + and - marks.
 - **Battery (J11):** optional, see below.
 
 Keep everything on the 3.3 V supply under 300 mA in total.
@@ -134,12 +134,12 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 
 **Check + and - against the marks on the board first.** Battery makers do not agree on which wire goes where. The circuit is designed to block a reversed battery, but that has not been tested on a real board.
 
-- The battery charges at about 0.28 A whenever USB is connected, with the switch on or off. Red means charging and green means full.
+- The battery charges at about 0.23 A whenever USB is connected, with the switch on or off. Red means charging and green means full.
 - With USB connected and no battery fitted, the green light stays on and the red one flickers. This is expected.
 - The switch only affects the battery. USB always runs the board, and takes over from the battery when it is connected.
 - A newly connected battery may need USB once before it will run the board.
 - The Pico may restart when USB is unplugged.
-- Code can read the battery voltage and an estimate of the charge left from the MAX17048 at I2C address 0x36. The estimate assumes a common 4.2 V cell, and is not reliable without a battery fitted.
+- Code can read the battery voltage and an estimate of the charge left from the CW2015 at I2C address 0x62. The chip powers up asleep: write 0x00 to register 0x0A to wake it. The estimate assumes a common 4.2 V cell, and is not reliable without a battery fitted.
 - Charging with the RGBW LEDs at full brightness, or with a servo working hard, could draw more than 500 mA from USB.
 
 ## Files
@@ -159,8 +159,8 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 ## Ordering from JLCPCB
 
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
-2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-23, so check stock and prices again when you order. If the quote insists on Standard, check the motion sensor (U1) first.
-3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector.
+2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-24, so check stock and prices again when you order. If the quote insists on Standard, look for the one part marked Standard only and swap it.
+3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector. J9 appears as J9A and J9B because it is filled with two 1x03 headers side by side.
 4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2.
 
 ### Parts to fit yourself
@@ -218,7 +218,7 @@ Fit the caps for one part, run its example, and check before moving on. The puls
 | 5 V I2C sockets | SDA 5V, SCL 5V | The same pulses, but 0 to 5V |
 | RGBW LEDs | RGB IN | Bursts of 3.3 V pulses, about 800,000 bits per second |
 | RGBW LEDs | RGB 8 | The same kind of bursts going into the last LED. If RGB IN has them and this does not, one of the first seven LEDs or its soldering is at fault |
-| Battery level | SDA, SCL | An I2C scan finds 0x36 when a battery is fitted. Its voltage should match a meter on VBAT to about 0.05 V |
+| Battery level | SDA, SCL | An I2C scan finds 0x62 when a battery is fitted. Its voltage should match a meter on VBAT to about 0.05 V |
 | Microphone | MIC, by TP31 | About 1.65 V in silence. A scope shows it swing when you clap or whistle |
 | Servo header | S on J12 | A 3.3 V pulse, 1 to 2 ms long, 50 times a second. Check this before plugging in a servo |
 | Servo | 5V | Stays above 4.4 V while the servo moves |
@@ -269,7 +269,7 @@ To test the reversed-battery guard, use only the bench supply at 3.7 V with a 50
 | BCLK | TP11 | Sound bit clock |
 | LRCLK | TP12 | Sound left/right clock |
 | DIN | TP13 | Sound data |
-| SPK+ | TP14 | Amplifier output +, before jumper JP2 |
+| SPK+ | TP14 | Amplifier output + |
 | SPK- | TP15 | Amplifier output - |
 | SDA | TP16 | I2C data, 3.3 V side |
 | SCL | TP17 | I2C clock, 3.3 V side |
