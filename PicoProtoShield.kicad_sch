@@ -13986,12 +13986,13 @@
 (instances (project "PicoProtoShield" (path "/f641df5c-1ac7-536b-8110-9e12e67df96b" (reference "U14") (unit 1)))))
 (global_label "I2C_SCL" (shape bidirectional) (at 218.44 242.57 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8df25bcf-75d9-5d1e-a179-f56617a175b8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 218.44 242.57 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "I2C_SDA" (shape bidirectional) (at 218.44 245.11 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7491f374-f271-597c-bdeb-716937019811") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 218.44 245.11 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(label "SCL_5V" (at 218.44 247.65 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5a4ea818-7bbb-5144-bbe2-63702c302f36"))
+(wire (pts (xy 218.44 247.65) (xy 205.74 247.65)) (stroke (width 0) (type default)) (uuid "01157c41-e3eb-521c-b9eb-971acbfcc549"))
+(label "SCL_5V" (at 205.74 247.65 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5a4ea818-7bbb-5144-bbe2-63702c302f36"))
 (label "SDA_5V" (at 218.44 250.19 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "98e2c537-736e-5f39-bfe4-22c2d129ec4d"))
 (no_connect (at 233.68 242.57) (uuid "d135bc20-06b5-51b0-ba90-1607c6e27a44"))
 (global_label "GND" (shape passive) (at 233.68 250.19 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cc60d97e-c1ce-5a33-8091-28563bfe3949") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.68 250.19 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (text "Static protection: each clamp shorts a spike on its four signals to ground.\nVP is left open on purpose, so an outside device cannot power the board through a clamp." (exclude_from_sim no) (at 17.78 38.1 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "ccd6ed6d-7729-56b5-a001-1e28bea9f44e"))
-(text "U14 sits by the four sockets, U15 by the OLED." (exclude_from_sim no) (at 205.74 256.54 0) (effects (font (size 1.3 1.3)) (justify left top)) (uuid "3a81e646-f05b-5cb5-a30b-4096d014fdab"))
+(text "U14 sits by the four sockets, U15 by the OLED." (exclude_from_sim no) (at 165.1 273.05 0) (effects (font (size 1.3 1.3)) (justify left top)) (uuid "3a81e646-f05b-5cb5-a30b-4096d014fdab"))
 	(sheet_instances
 		(path "/"
 			(page "1")
