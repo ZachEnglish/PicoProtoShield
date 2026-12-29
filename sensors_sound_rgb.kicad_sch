@@ -1,5 +1,5 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "9.99") (uuid "33935420-3711-5b8a-ab38-3a2375fad272") (paper "A3")
-(title_block (title "PicoProtoShield") (date "2026-12-23") (rev "1.6") (company "Zach English") (comment 1 "Motion, temperature, infrared, sound and RGB"))
+(title_block (title "PicoProtoShield") (date "2026-12-28") (rev "1.7") (company "Zach English") (comment 1 "Motion, temperature, infrared, sound and RGB"))
 (lib_symbols
 	(symbol "PicoProtoShield:LMV321"
 		(pin_names (offset 0.762) (hide yes))

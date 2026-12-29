@@ -6,7 +6,7 @@ It replaces the Arduino Nano based [NanoProtoShield](https://github.com/ZachEngl
 
 ![Top of the board](PicoProtoShield-top.png)
 
-> **Status: Rev 1.6, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
+> **Status: Rev 1.7, not built.** No board has been ordered or tested yet. See [Check before ordering](#check-before-ordering).
 
 ## How it teaches
 
@@ -116,6 +116,23 @@ J13 is a 3.3 V serial port, `Serial1` in code. TX goes to the other device's RX,
 
 To join two of these boards, connect TX to RX, RX to TX and GND to GND. Leave 3V3 unconnected, because each board makes its own.
 
+## Static protection
+
+People carry static charge, and a spark into a bare pin can kill a chip. Rev 1.7 adds protection where hands and wires reach the board:
+
+| Where | Protection |
+| --- | --- |
+| All 26 GP pins on J1 and J2 | U16 to U22, SRV05-4 clamps. Most sit under the Pico |
+| I2C sockets J3 to J6 | U14, the same clamp |
+| OLED socket J8 | U15, the same clamp |
+| J9 pins | R77 to R79, 1k in series |
+| Battery plug J11 | R80 and C47 slow down a spike before it reaches Q6 |
+| Battery switch SW6 | Its metal frame is connected to ground |
+
+The buttons, encoder, servo signal and serial signals already had resistors in their paths.
+
+This lowers the risk but does not remove it, and it has not been tested. The Pico's own USB socket is not covered. In class, unplug USB before moving wires, and touch a GND pin first.
+
 ## Software
 
 The Arduino library and examples are in [PicoProtoShieldLibrary](https://github.com/ZachEnglish/PicoProtoShieldLibrary).
@@ -149,7 +166,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `PicoProtoShield.kicad_pro` | The KiCad project. Open this one, in KiCad 10 |
 | `PicoProtoShield-schematic.pdf` | The schematic, for reading without KiCad |
 | `*.kicad_sch`, `PicoProtoShield.kicad_pcb` | Schematic sheets and board layout |
-| `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board |
+| `PicoProtoShield.kicad_sym`, `PicoProtoShield.pretty/` | Symbols and footprints made for this board. `RaspberryPi_Pico_Socketed` is KiCad's own Pico footprint with room allowed for low parts under the Pico |
 | `PicoProtoShield.3dshapes/` | Simple 3D shapes for parts that KiCad has no model of. They are for pictures only: heights and small details are approximate |
 | `PicoProtoShield-top.png`, `PicoProtoShield-bottom.png` | Pictures of the board |
 | `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result from Rev 1.1, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
