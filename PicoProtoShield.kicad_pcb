@@ -14532,7 +14532,7 @@
 	(footprint "PicoProtoShield:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
 		(uuid "425f9b7f-2264-5f55-81be-1a6c07e59c27")
-		(at 60 81.2)
+		(at 60 81.16)
 		(descr "Test point, bare 1.5 mm pad")
 		(tags "test point")
 		(property "Reference" "TP5"
