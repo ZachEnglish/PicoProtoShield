@@ -18662,7 +18662,7 @@
 				)
 			)
 		)
-		(property "Note" "Hand-fit. ON = slider towards pin 3."
+		(property "Note" "Fitted by JLCPCB. ON = slider towards pin 3. Lever points over the left edge."
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
