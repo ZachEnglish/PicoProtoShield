@@ -1942,7 +1942,7 @@
 (property "Datasheet" "" (at 231.14 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "Description" "Switch, single pole double throw, with a metal frame" (at 231.14 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
 (property "LCSC" "C393937" (at 231.14 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "Note" "Hand-fit. ON = slider towards pin 3." (at 231.14 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Note" "Fitted by JLCPCB. ON = slider towards pin 3. Lever points over the left edge." (at 231.14 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
 (pin "1" (uuid "8fe979a5-c200-5bd7-b971-d63edc50a48f"))
 (pin "2" (uuid "cef0e0c9-9980-5d94-b52c-6c5528406cd0"))
 (pin "3" (uuid "c8a4f6ca-33c8-5f4b-98fc-7cb096c79239"))

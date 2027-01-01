@@ -176,16 +176,15 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 ## Ordering from JLCPCB
 
 1. Upload `fab/PicoProtoShield-gerbers.zip`. The board has 2 layers and measures 100 x 100 mm.
-2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it on 2026-12-24, so check stock and prices again when you order. If the quote insists on Standard, look for the one part marked Standard only and swap it.
-3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver and battery connector. J9 appears as J9A and J9B because it is filled with two 1x03 headers side by side.
-4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2.
+2. Turn on assembly for the top side and choose **Economic** assembly, which covers 2 to 50 boards. Every part in the files was listed for it when last checked (December 2026 to January 2027), so check stock and prices again when you order. If the quote insists on Standard, look for the one part marked Standard only and swap it.
+3. Upload `fab/bom.csv` and `fab/placement.csv`. They cover the surface-mount parts and the through-hole parts that JLCPCB solders by hand: headers, sockets, knobs, encoder, speaker, infrared receiver, battery connector and battery switch. J9 appears as J9A and J9B because it is filled with two 1x03 headers side by side.
+4. Check the position and rotation of every part in the preview. `A1A` and `A1B` are the two 20-pin sockets for the Pico 2. The lever of the battery switch `SW6` must point out over the left edge.
 
-### Parts to fit yourself
+### Part to fit yourself
 
-Two parts are left out of the assembly files on purpose. They are listed in [`fab/hand-fit.csv`](fab/hand-fit.csv).
+One part is left out of the assembly files on purpose. It is listed in [`fab/hand-fit.csv`](fab/hand-fit.csv).
 
 - **Infrared LED (D17):** its legs bend over the board edge, so it must not be soldered flat against the board. The short leg goes in the hole marked K.
-- **Battery switch (SW6):** fit it with the lever pointing out over the left edge. The ON and OFF labels are worked out from the drawing, so check them with a meter first.
 
 You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for the encoder's 6 mm flatted shaft and, if you want them, an OLED module and a battery. These plug in.
 
@@ -252,7 +251,7 @@ Fit the caps for one part, run its example, and check before moving on. The puls
 
 ### 4. Battery
 
-Do this last. For the first try, a bench supply set to 3.7 V with a 100 mA limit is safer than a real cell. Turn SW6 off and check + and - before connecting.
+Do this last. For the first try, a bench supply set to 3.7 V with a 100 mA limit is safer than a real cell. Turn SW6 off and check + and - before connecting. The ON and OFF labels were worked out from a drawing, so first check SW6 with a meter: with no USB and no battery, its middle pin should read a short to GND at ON and not at OFF.
 
 | Step | Point | Expect |
 | --- | --- | --- |
