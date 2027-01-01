@@ -172,6 +172,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 | `PicoProtoShield.dsn`, `PicoProtoShield.ses` | Autorouter input and result from Rev 1.1, for reference. The board was finished by hand afterwards, so do not import the `.ses` again |
 | `docs/` | The pin cheat sheet as PDF, PNG and SVG |
 | `fab/` | Files for ordering |
+| `jig/` | A 3D printed jig for bending the infrared LED's legs |
 
 ## Ordering from JLCPCB
 
@@ -184,7 +185,7 @@ Use one 3.7 V lithium cell of **500 mAh or more** with a 2-pin JST-PH plug.
 
 One part is left out of the assembly files on purpose. It is listed in [`fab/hand-fit.csv`](fab/hand-fit.csv).
 
-- **Infrared LED (D17):** its legs bend over the board edge, so it must not be soldered flat against the board. The short leg goes in the hole marked K.
+- **Infrared LED (D17):** its legs bend over the board edge, so it must not be soldered flat against the board. The short leg goes in the hole marked K. A small [3D printed jig](jig/README.md) bends the legs to the right place. It has not been test printed yet.
 
 You also need a Raspberry Pi Pico 2 with header pins, jumper caps, a knob for the encoder's 6 mm flatted shaft and, if you want them, an OLED module and a battery. These plug in.
 
